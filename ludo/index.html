@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure CSS Ludo Board</title>
+    <style>
+        :root {
+            --red: #e74c3c;
+            --blue: #2980b9;
+            --green: #27ae60;
+            --yellow: #f1c40f;
+            --white: #ffffff;
+            --border: #333;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100%;
+            margin: 0;
+            background-color: #f0f0f0;
+            font-family: sans-serif;
+        }
+
+        /* The Ludo Board */
+        .ludo-board {
+           margin: 10px;
+           padding: 10px;
+            display: grid;
+            grid-template-columns: repeat(15, 40px);
+            grid-template-rows: repeat(15, 40px);
+            border: 5px solid var(--border);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            background-color: var(--white);
+        }
+
+        .cell {
+            border: 1px solid #ccc;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        /* Bases (The big squares) */
+        .base { grid-column: span 6; grid-row: span 6; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .green-base { background-color: var(--green); grid-area: 1 / 1 / 7 / 7; }
+        .yellow-base { background-color: var(--yellow); grid-area: 1 / 10 / 7 / 16; }
+        .red-base { background-color: var(--red); grid-area: 10 / 1 / 16 / 7; }
+        .blue-base { background-color: var(--blue); grid-area: 10 / 10 / 16 / 16; }
+
+        .white-box {
+            background: white;
+            width: 100%;
+            height: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: 1fr 1fr;
+            gap: 10px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Tokens/Pawns */
+        .pawn-circle {
+            border-radius: 50%;
+            border: 2px solid rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+        .green-base .pawn-circle { background: var(--green); }
+        .yellow-base .pawn-circle { background: var(--yellow); }
+        .red-base .pawn-circle { background: var(--red); }
+        .blue-base .pawn-circle { background: var(--blue); }
+
+        /* Home Triangles */
+        .home {
+            grid-area: 7 / 7 / 10 / 10;
+            position: relative;
+            border: none;
+        }
+        .triangle {
+            position: absolute;
+            width: 0; height: 0;
+            border-style: solid;
+        }
+        .tri-top { border-width: 60px 60px 0 60px; border-color: var(--yellow) transparent transparent transparent; top: 0; }
+        .tri-bottom { border-width: 0 60px 60px 60px; border-color: transparent transparent var(--red) transparent; bottom: 0; }
+        .tri-left { border-width: 60px 0 60px 60px; border-color: transparent transparent transparent var(--green); left: 0; }
+        .tri-right { border-width: 60px 60px 60px 0; border-color: transparent var(--blue) transparent transparent; right: 0; }
+
+        /* Colored Paths */
+        .bg-green { background-color: var(--green); }
+        .bg-yellow { background-color: var(--yellow); }
+        .bg-red { background-color: var(--red); }
+        .bg-blue { background-color: var(--blue); }
+
+        /* Star Markers */
+        .cell-star::after {
+            content: "★";
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 24px;
+            color: #888;
+        }
+
+        /* Interactive "Moving" Hack (Example for one Green Pawn) */
+        #pawn-trigger { display: none; }
+        .moving-pawn {
+            width: 30px;
+            height: 30px;
+            background: var(--green);
+            border-radius: 50%;
+            position: absolute;
+            z-index: 10;
+            transition: all 0.5s ease;
+            cursor: pointer;
+            border: 3px solid white;
+        }
+
+        /* Logic: If checkbox is checked, move the pawn to a specific coordinate */
+        #pawn-trigger:checked ~ .ludo-board .moving-pawn {
+            transform: translate(80px, 240px); /* Moves it to the starting block */
+        }
+    </style>
+</head>
+<body>
+
+    <input type="checkbox" id="pawn-trigger">
+
+    <div class="ludo-board">
+        <div class="base green-base">
+            <div class="white-box">
+                <div class="pawn-circle"></div>
+                <div class="pawn-circle"></div>
+                <div class="pawn-circle"></div>
+                <div class="pawn-circle"></div>
+            </div>
+        </div>
+
+        <div class="base yellow-base">
+            <div class="white-box">
+                <div class="pawn-circle"></div>
+                <div class="pawn-circle"></div>
+                <div class="pawn-circle"></div>
+                <div class="pawn-circle"></div>
+            </div>
+        </div>
+
+        <div class="base red-base">
+            <div class="white-box">
+                <div class="pawn-circle"></div>
+                <div class="pawn-circle"></div>
+                <div class="pawn-circle"></div>
+                <div class="pawn-circle"></div>
+            </div>
+        </div>
+
+        <div class="base blue-base">
+            <div class="white-box">
+                <div class="pawn-circle"></div>
+                <div class="pawn-circle"></div>
+                <div class="pawn-circle"></div>
+                <div class="pawn-circle"></div>
+            </div>
+        </div>
+
+        <div class="cell bg-green" style="grid-area: 7/2"></div>
+        <div class="cell bg-green" style="grid-area: 8/2"></div>
+        <div class="cell bg-green" style="grid-area: 8/3"></div>
+        <div class="cell bg-green" style="grid-area: 8/4"></div>
+        <div class="cell bg-green" style="grid-area: 8/5"></div>
+        <div class="cell bg-green" style="grid-area: 8/6"></div>
+        
+        <div class="home">
+            <div class="triangle tri-top"></div>
+            <div class="triangle tri-bottom"></div>
+            <div class="triangle tri-left"></div>
+            <div class="triangle tri-right"></div>
+        </div>
+
+        <div class="cell bg-yellow" style="grid-area: 2/8"></div>
+        <div class="cell bg-yellow" style="grid-area: 3/8"></div>
+        <div class="cell bg-yellow" style="grid-area: 4/8"></div>
+        <div class="cell bg-yellow" style="grid-area: 5/8"></div>
+        <div class="cell bg-yellow" style="grid-area: 6/8"></div>
+
+        <div class="cell bg-blue" style="grid-area: 8/10"></div>
+        <div class="cell bg-blue" style="grid-area: 8/11"></div>
+        <div class="cell bg-blue" style="grid-area: 8/12"></div>
+        <div class="cell bg-blue" style="grid-area: 8/13"></div>
+        <div class="cell bg-blue" style="grid-area: 8/14"></div>
+
+        <div class="cell bg-red" style="grid-area: 10/8"></div>
+        <div class="cell bg-red" style="grid-area: 11/8"></div>
+        <div class="cell bg-red" style="grid-area: 12/8"></div>
+        <div class="cell bg-red" style="grid-area: 13/8"></div>
+        <div class="cell bg-red" style="grid-area: 14/8"></div>
+
+        <div class="cell cell-star" style="grid-area: 3/7"></div>
+        <div class="cell cell-star" style="grid-area: 7/13"></div>
+        <div class="cell cell-star" style="grid-area: 13/9"></div>
+        <div class="cell cell-star" style="grid-area: 9/3"></div>
+
+        <label for="pawn-trigger" class="moving-pawn" style="grid-area: 2/2"></label>
+
+        </div>
+
+</body>
+</html>
